@@ -14,40 +14,35 @@ public class EscolaController {
     @Autowired
     private EscolaServices service;
 
-    @RequestMapping(value = "/{id}",
-        method = RequestMethod.GET,
-            produces = MediaType.APPLICATION_JSON_VALUE
-    )
+    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     public Escola findById(@PathVariable("id") Long id){
         return service.findById(id);
     }
-    @RequestMapping(method = RequestMethod.GET,
-            produces = MediaType.APPLICATION_JSON_VALUE
-    )
+
+    @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public List<Escola> findAll(){
         return service.findAll();
     }
-    @RequestMapping(
-            method = RequestMethod.POST,
+
+    @PostMapping(
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     public Escola postar(@RequestBody Escola escola){
         return service.postar(escola);
     }
-    @RequestMapping(
-            method = RequestMethod.PUT,
+
+    @PutMapping(
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
     public Escola atualizar(@RequestBody Escola escola){
         return service.atualizar(escola);
     }
-    @RequestMapping(value = "/{id}",
-    method = RequestMethod.DELETE,
+
+    @DeleteMapping(value = "/{id}",
     produces = MediaType.APPLICATION_JSON_VALUE)
     public Escola deletar(@PathVariable("id") Long id){
-
         return service.deletar(id);
     }
 }

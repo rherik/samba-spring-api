@@ -6,7 +6,7 @@ import java.util.Objects;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "escolas-de-samba")
+@Table(name = "escolas_de_samba", schema = "public")
 public class Escola implements Serializable {
     private static final long serialVersionUID = 1L;
     @Id
